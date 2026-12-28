@@ -9,5 +9,5 @@ export async function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
-// The machine authenticates with its own device key.
-export const config = { matcher: ["/((?!_next/|api/device|favicon.ico).*)"] };
+// The hardware API and the machine screen check their own credentials.
+export const config = { matcher: ["/((?!_next/|api/device|kiosk|favicon.ico).*)"] };

@@ -20,4 +20,7 @@ test("account, password and sessions", () => {
   const next = auth.startSession(db);
   auth.endSession(db, next);
   assert.ok(!auth.signedIn(db, next));
+  // The tablet's cookie works for the kiosk only.
+  assert.ok(auth.isKiosk(db, auth.kioskToken(db)) && !auth.signedIn(db, auth.kioskToken(db)));
+  assert.ok(!auth.isKiosk(db, undefined) && !auth.isKiosk(db, db.deviceKey));
 });

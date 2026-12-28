@@ -16,9 +16,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   // Polls so events sent by the machine show up without a manual reload.
   useEffect(() => {
+    if (path === "/kiosk") return;
     const t = setInterval(() => document.visibilityState === "visible" && router.refresh(), 4000);
     return () => clearInterval(t);
-  }, [router]);
+  }, [router, path]);
+  if (path === "/kiosk") return <main id="main" className="machine">{children}</main>;
   if (path === "/login") return <main id="main" className="auth">{children}</main>;
   return (
     <div className="shell">

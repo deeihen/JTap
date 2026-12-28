@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { startKiosk } from "@/app/kiosk/actions";
 import { ActionForm } from "@/components/ActionForm";
 import { read } from "@/lib/store";
 
@@ -25,6 +26,11 @@ export default async function Page() {
         <section className="panel">
           <h2>Collection bin: {bin} bottles</h2>
           <ActionForm op="empty" submit="Mark bin as emptied" ghost />
+        </section>
+        <section className="panel stack">
+          <h2>Machine screen</h2>
+          <p>Open this dashboard on the tablet, log in, then press this. The tablet shows only the machine screen and you are logged out on it.</p>
+          <form action={startKiosk}><button className="btn">Use this device as the machine screen</button></form>
         </section>
         <section className="panel stack">
           <h2>Hardware API</h2>

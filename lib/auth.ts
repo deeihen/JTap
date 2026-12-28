@@ -37,3 +37,9 @@ export const signedIn = (db: DB, token: string | undefined) =>
 export function endSession(db: DB, token: string) {
   db.sessions = (db.sessions ?? []).filter((s) => s.hash !== digest(token));
 }
+
+// The machine's tablet gets its own cookie: it can serve cards but cannot open the dashboard.
+// shortcut: lasts until the device key changes; store per-tablet tokens if more than one machine needs revoking.
+export const KIOSK_COOKIE = "jtap_kiosk";
+export const kioskToken = (db: DB) => digest(`kiosk:${db.deviceKey}`);
+export const isKiosk = (db: DB, token: string | undefined) => token === kioskToken(db);
